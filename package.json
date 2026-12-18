@@ -20,7 +20,8 @@
     "cedarloom-dark.svg",
     "cedarloom-light-1280x640.png",
     "fonts",
-    "LICENSES/"
+    "LICENSES/",
+    "REUSE.toml"
   ],
   "exports": {
     "./tokens.css": "./tokens.css",

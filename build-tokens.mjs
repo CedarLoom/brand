@@ -1,11 +1,11 @@
-// Writes brand/tokens.css (in the format Biome prints) from brand/tokens.json, every token as a --cl- custom property; with --check it writes nothing and fails when tokens.css differs.
+// Writes tokens.css (in the format Biome prints) from tokens.json, every token as a --cl- custom property; with --check it writes nothing and fails when tokens.css differs.
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 const source = fileURLToPath(new URL('tokens.json', import.meta.url));
 const target = fileURLToPath(new URL('tokens.css', import.meta.url));
 
-// The unicode ranges of the Albert Sans subsets in brand/fonts/.
+// The unicode ranges of the Albert Sans subsets in fonts/.
 const subsets = [
   [
     'latin',
@@ -127,7 +127,7 @@ function tokensCss(tokens) {
 }`;
   const light = declarations(tokens, 'light');
   const dark = declarations(tokens, 'dark');
-  return `/* Generated from brand/tokens.json by brand/build-tokens.mjs: edit the JSON, then run node brand/build-tokens.mjs. */
+  return `/* Generated from tokens.json by build-tokens.mjs: edit the JSON, then run node build-tokens.mjs. */
 ${[...faces, fallbackFace].join('\n\n')}
 
 :root {
@@ -154,7 +154,7 @@ const css = tokensCss(JSON.parse(readFileSync(source, 'utf8')));
 if (process.argv.includes('--check')) {
   if (readFileSync(target, 'utf8') !== css) {
     console.error(
-      'brand/tokens.css differs from brand/tokens.json: run node brand/build-tokens.mjs and commit the result',
+      'tokens.css differs from tokens.json: run node build-tokens.mjs and commit the result',
     );
     process.exit(1);
   }
