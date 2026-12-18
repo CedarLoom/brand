@@ -1,0 +1,54 @@
+name: CI
+
+# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: tokens.css matches tokens.json, and sites.json
+# keeps its shape.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  merge_group:
+  schedule:
+    - cron: '37 5 * * 1' # Monday 05:37, CodeQL and zizmor on unchanged code
+      timezone: Europe/Berlin
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  gates:
+    permissions: { contents: read, pull-requests: read }
+    uses: LandinHaus/workflows/.github/workflows/gates.yml@df80ec4a01f3c27fba98f35af7b906a6de850201 # v0.13.3
+    with:
+      pr-body: true
+  codeql:
+    permissions: { security-events: write, contents: read, actions: read }
+    uses: LandinHaus/workflows/.github/workflows/codeql.yml@df80ec4a01f3c27fba98f35af7b906a6de850201 # v0.13.3
+    with:
+      languages: '["actions", "javascript-typescript"]'
+  tokens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: tokens.css is built from tokens.json
+        run: node build-tokens.mjs --check
+      - name: sites.json keeps its shape
+        run: node --test sites.test.mjs
+  check:
+    if: always()
+    needs: [gates, tokens]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+        with:
+          jobs: ${{ toJSON(needs) }}

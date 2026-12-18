@@ -1,0 +1,9 @@
+# US spelling everywhere, identifiers and prose.
+[default]
+locale = "en-us"
+# Unicode ranges of the font subsets, such as U+0100-02BA, are hex, not words.
+extend-ignore-re = ["U\\+[0-9A-F]{4}-[0-9A-F]{4}"]
+
+[files]
+# release-please generates CHANGELOG.md, and its commit hashes are not words.
+extend-exclude = ["CHANGELOG.md"]
