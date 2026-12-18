@@ -1,0 +1,41 @@
+name: Release
+
+# release-please keeps one release pull request open; merging it tags v<version> and creates the GitHub Release, which
+# finish-release names "brand v<version>" with one flat list of notes, and `publish` publishes the package of
+# that tag to npm with provenance (trusted publishing, no npm token). The trusted publisher of the package on npmjs.com
+# names this file, release.yml, and the environment npm, whose deployment branch policy allows only main. Until the
+# package is on npm, `publish` skips it with a warning and the owner publishes its first version by hand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  release-please:
+    permissions: { contents: write, pull-requests: write, issues: write }
+    uses: LandinHaus/workflows/.github/workflows/release-please.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+  # A job of its own, so a failed rename reruns alone and never holds back what follows the release.
+  finish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.released == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: LandinHaus/workflows/actions/finish-release@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
+        with:
+          tag: ${{ needs.release-please.outputs.tag }}
+  publish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.released == 'true' }}
+    permissions: { contents: read, id-token: write }
+    uses: LandinHaus/workflows/.github/workflows/publish-npm.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
+    with:
+      tag: ${{ needs.release-please.outputs.tag }}
+      environment: npm

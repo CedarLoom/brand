@@ -1,0 +1,19 @@
+version = 1
+
+# Everything else: the design tokens and their generator, the site list and its test, the package manifest and the docs.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Eike Landin"
+SPDX-License-Identifier = "MIT"
+
+# The CedarLoom name and logos, with the social previews: no open license (LICENSES/LicenseRef-Brand.txt).
+[[annotations]]
+path = ["*.svg", "*.png"]
+SPDX-FileCopyrightText = "2026 CedarLoom contributors"
+SPDX-License-Identifier = "LicenseRef-Brand"
+
+# Albert Sans, self-hosted; fonts/OFL.txt is its license as shipped with the font.
+[[annotations]]
+path = "fonts/**"
+SPDX-FileCopyrightText = "2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)"
+SPDX-License-Identifier = "OFL-1.1"
