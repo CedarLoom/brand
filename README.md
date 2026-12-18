@@ -22,7 +22,7 @@ The package exports `tokens.css`, `tokens.json`, `sites.json`, the logos `cedarl
 
 ## Release
 
-release-please keeps one release pull request open; merging it tags `v<version>` and creates the GitHub Release. The job `publish` of `.github/workflows/release.yml` then publishes the package of that tag to npm with provenance, by trusted publishing from the environment `npm`, with no npm token.
+release-please keeps one release pull request open; merging it tags `v<version>` and creates the GitHub Release. The job `publish` of `.github/workflows/release.yml` then publishes the package of that tag to npm with provenance, by trusted publishing from the environment `npm`, with no npm token. The owner publishes the package's first version by hand, from a clone of its release tag: `npm publish --access public --provenance=false`, since provenance comes only from CI. Until then the job skips the package with a warning.
 
 ## License
 

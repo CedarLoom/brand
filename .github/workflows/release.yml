@@ -17,7 +17,7 @@ concurrency:
 jobs:
   release-please:
     permissions: { contents: write, pull-requests: write, issues: write }
-    uses: LandinHaus/workflows/.github/workflows/release-please.yml@df80ec4a01f3c27fba98f35af7b906a6de850201 # v0.13.3
+    uses: LandinHaus/workflows/.github/workflows/release-please.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
     secrets:
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
   # A job of its own, so a failed rename reruns alone and never holds back what follows the release.
@@ -28,14 +28,14 @@ jobs:
     timeout-minutes: 5
     permissions: { contents: write }
     steps:
-      - uses: LandinHaus/workflows/actions/finish-release@df80ec4a01f3c27fba98f35af7b906a6de850201 # v0.13.3
+      - uses: LandinHaus/workflows/actions/finish-release@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
         with:
           tag: ${{ needs.release-please.outputs.tag }}
   publish:
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
     permissions: { contents: read, id-token: write }
-    uses: LandinHaus/workflows/.github/workflows/publish-npm.yml@df80ec4a01f3c27fba98f35af7b906a6de850201 # v0.13.3
+    uses: LandinHaus/workflows/.github/workflows/publish-npm.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
     with:
       tag: ${{ needs.release-please.outputs.tag }}
       environment: npm
