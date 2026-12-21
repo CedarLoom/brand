@@ -1,12 +1,12 @@
 # CedarLoom brand
 
-The CedarLoom name and logos, the social previews, the palette and font tokens and the list of the CedarLoom sites. Every CedarLoom site installs them as the npm package `@cedarloom/brand` at an exact version, with npm or pnpm alike:
+The CedarLoom name and logos, the social previews, the palette and font tokens and the list of the CedarLoom products. Every CedarLoom site installs them as the npm package `@cedarloom/brand` at an exact version, with npm or pnpm alike:
 
 ```sh
 npm install --save-exact @cedarloom/brand@<version>
 ```
 
-The package exports `tokens.css`, `tokens.json`, `sites.json`, the logos `cedarloom-icon.svg`, `cedarloom-light.svg`, `cedarloom-dark.svg` and `cedarloom-light-1280x640.png`, and `fonts/*`, each under its own path, as in `@cedarloom/brand/tokens.css`. A newer brand reaches a site when it moves to a later version. A README or social preview links the file on `main`.
+The package exports `tokens.css`, `tokens.json`, `products.json`, the logos `cedarloom-icon.svg`, `cedarloom-light.svg`, `cedarloom-dark.svg` and `cedarloom-light-1280x640.png`, and `fonts/*`, each under its own path, as in `@cedarloom/brand/tokens.css`. A newer brand reaches a site when it moves to a later version. A README or social preview links the file on `main`.
 
 <img src="cedarloom-light.svg" width="400" alt="CedarLoom">
 
@@ -16,9 +16,11 @@ The package exports `tokens.css`, `tokens.json`, `sites.json`, the logos `cedarl
 
 `node build-tokens.mjs` writes every token to `tokens.css` as a `--cl-` custom property; CI runs it with `--check` and fails while `tokens.css` is stale. The dark values apply under `[data-theme="dark"]` (Docusaurus) and `[data-mantine-color-scheme="dark"]` (Mantine), and under a dark system scheme unless either attribute is `light`. `tokens.css` loads Albert Sans from `fonts/` by relative path, so a bundler serves both from the site's own origin. `fonts/` holds its Latin and Latin Extended subsets with its license, `OFL.txt`.
 
-## Sites
+## Products
 
-`sites.json` lists the items of the top bar every CedarLoom site shares, each with its `label`, `url` and `order`, the order of its link in the bar: Home, Workflow, App, Directory and Integrations. The logo and title also link to Home on every site. Each site shows all items, its own entry as active, and opens each link in the same tab. `sites.test.mjs` checks its shape. Keep its path and shape stable: the site builds name them.
+`products.json` lists every user-facing CedarLoom repository except `.github`, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
+
+The hub at https://cedarloom.github.io/ shows a card for each product. Every CedarLoom site reads the list for the product switcher in its navbar, opens each link in the same tab and marks its own entry as active. The logo links to the hub on every site. `products.test.mjs` checks the shape. Keep its path and shape stable: the site builds name them.
 
 ## Release
 

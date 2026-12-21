@@ -1,6 +1,6 @@
 version = 1
 
-# Everything else: the design tokens and their generator, the site list and its test, the package manifest and the docs.
+# Everything else: the design tokens and their generator, the product list and its test, the package manifest and the docs.
 [[annotations]]
 path = "**"
 SPDX-FileCopyrightText = "2026 Eike Landin"

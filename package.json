@@ -1,7 +1,7 @@
 {
   "name": "@cedarloom/brand",
   "version": "1.0.0",
-  "description": "The CedarLoom design tokens, logos, site list and Albert Sans font files that every CedarLoom site shares.",
+  "description": "The CedarLoom design tokens, logos, product list and Albert Sans font files that every CedarLoom site shares.",
   "license": "MIT AND OFL-1.1 AND LicenseRef-Brand",
   "repository": {
     "type": "git",
@@ -14,7 +14,7 @@
   "files": [
     "tokens.css",
     "tokens.json",
-    "sites.json",
+    "products.json",
     "cedarloom-icon.svg",
     "cedarloom-light.svg",
     "cedarloom-dark.svg",
@@ -26,7 +26,7 @@
   "exports": {
     "./tokens.css": "./tokens.css",
     "./tokens.json": "./tokens.json",
-    "./sites.json": "./sites.json",
+    "./products.json": "./products.json",
     "./cedarloom-icon.svg": "./cedarloom-icon.svg",
     "./cedarloom-light.svg": "./cedarloom-light.svg",
     "./cedarloom-dark.svg": "./cedarloom-dark.svg",

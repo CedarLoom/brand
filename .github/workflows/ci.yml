@@ -1,6 +1,6 @@
 name: CI
 
-# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: tokens.css matches tokens.json, and sites.json
+# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: tokens.css matches tokens.json, and products.json
 # keeps its shape.
 on:
   push:
@@ -41,8 +41,8 @@ jobs:
           package-manager-cache: false
       - name: tokens.css is built from tokens.json
         run: node build-tokens.mjs --check
-      - name: sites.json keeps its shape
-        run: node --test sites.test.mjs
+      - name: products.json keeps its shape
+        run: node --test products.test.mjs
   check:
     if: always()
     needs: [gates, tokens]
