@@ -18,7 +18,7 @@ The package exports `tokens.css`, `tokens.json`, `products.json`, the logos `ced
 
 ## Products
 
-`products.json` lists every user-facing CedarLoom repository except `.github`, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
+`products.json` lists every user-facing CedarLoom repository except `.github` and the hub itself, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
 
 The hub at https://cedarloom.github.io/ shows a card for each product. Every CedarLoom site reads the list for the product switcher in its navbar, opens each link in the same tab and marks its own entry as active. The logo links to the hub on every site. `products.test.mjs` checks the shape. Keep its path and shape stable: the site builds name them.
 
@@ -32,6 +32,6 @@ The repository follows the [REUSE](https://reuse.software/) specification: `REUS
 
 | Files | License |
 |---|---|
-| Tokens, their generator, the site list and the docs | MIT |
+| Tokens, their generator, the product list and the docs | MIT |
 | The CedarLoom name, the logos and the social previews (`*.svg`, `*.png`) | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
 | The Albert Sans fonts in `fonts/` | SIL Open Font License 1.1 (`fonts/OFL.txt`) |

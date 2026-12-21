@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 
 const {programs, products, ...rest} = JSON.parse(readFileSync(new URL('products.json', import.meta.url), 'utf8'));
-const https = (url) => new URL(url).protocol === 'https:';
+const https = (url) => typeof url === 'string' && URL.canParse(url) && new URL(url).protocol === 'https:';
 
 test('products.json holds only programs and products', () => {
   assert.deepEqual(Object.keys(rest), []);
@@ -22,7 +22,7 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
     const label = JSON.stringify(product);
     assert.deepEqual(Object.keys(extra), [], label);
     assert.ok(typeof name === 'string' && name.trim() !== '', label);
-    assert.match(repo, /^CedarLoom\/[A-Za-z0-9._-]+$/, label);
+    assert.ok(typeof repo === 'string' && /^CedarLoom\/(?!\.\.?$)[A-Za-z0-9._-]+$/.test(repo), label);
     assert.ok(https(docs) && docs.endsWith('/'), label);
     assert.ok(status === undefined || status === 'experimental', label);
     assert.ok(program === undefined || Object.hasOwn(programs, program), label);
