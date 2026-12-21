@@ -1,0 +1,19 @@
+{
+  "programs": {
+    "CedarLoom app": "https://cedarloom.github.io/cedarloom/app",
+    "Orca": "https://github.com/stablyai/orca"
+  },
+  "products": [
+    {"name": "CedarLoom", "repo": "CedarLoom/cedarloom", "docs": "https://cedarloom.github.io/cedarloom/"},
+    {"name": "Directory", "repo": "CedarLoom/directory", "docs": "https://cedarloom.github.io/directory/"},
+    {"name": "vault", "repo": "CedarLoom/vault", "docs": "https://cedarloom.github.io/vault/"},
+    {"name": "skills", "repo": "CedarLoom/skills", "docs": "https://cedarloom.github.io/skills/"},
+    {"name": "career", "repo": "CedarLoom/career", "docs": "https://cedarloom.github.io/career/"},
+    {"name": "orca-cedarloom", "repo": "CedarLoom/orca-cedarloom", "docs": "https://cedarloom.github.io/orca-cedarloom/", "program": "Orca"},
+    {"name": "orca-ponytail", "repo": "CedarLoom/orca-ponytail", "docs": "https://cedarloom.github.io/orca-ponytail/", "program": "Orca"},
+    {"name": "orca-cswap", "repo": "CedarLoom/orca-cswap", "docs": "https://cedarloom.github.io/orca-cswap/", "program": "Orca"},
+    {"name": "cedarloom-ponytail", "repo": "CedarLoom/cedarloom-ponytail", "docs": "https://cedarloom.github.io/cedarloom-ponytail/", "program": "CedarLoom app"},
+    {"name": "cedarloom-cswap", "repo": "CedarLoom/cedarloom-cswap", "docs": "https://cedarloom.github.io/cedarloom-cswap/", "program": "CedarLoom app"},
+    {"name": "brand", "repo": "CedarLoom/brand", "docs": "https://cedarloom.github.io/brand/"}
+  ]
+}
