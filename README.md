@@ -8,7 +8,7 @@ npm install --save-exact @cedarloom/brand@<version>
 
 The package exports `tokens.css`, `tokens.json`, `products.json`, the logos `cedarloom-icon.svg`, `cedarloom-light.svg`, `cedarloom-dark.svg` and `cedarloom-light-1280x640.png`, and `fonts/*`, each under its own path, as in `@cedarloom/brand/tokens.css`. A newer brand reaches a site when it moves to a later version. A README or social preview links the file on `main`.
 
-<img src="cedarloom-light.svg" width="400" alt="CedarLoom">
+![CedarLoom](cedarloom-light.svg)
 
 ## Tokens
 
