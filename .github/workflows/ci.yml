@@ -3,13 +3,14 @@ name: CI
 # From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: tokens.css matches tokens.json, and products.json
 # keeps its shape.
 on:
+  # CodeQL only: the merge queue has tested the merged tree.
   push:
     branches: [main]
   pull_request:
     types: [opened, edited, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: '37 5 * * 1' # Monday 05:37, CodeQL and zizmor on unchanged code
+    - cron: '27 2 * * 1' # Monday 02:27, CodeQL and zizmor on unchanged code
       timezone: Europe/Berlin
 permissions: {}
 concurrency:
@@ -17,6 +18,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   gates:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
     uses: LandinHaus/workflows/.github/workflows/gates.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
     with:
@@ -28,6 +30,7 @@ jobs:
     with:
       languages: '["actions", "javascript-typescript"]'
   tokens:
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -45,7 +48,7 @@ jobs:
       - name: products.json keeps its shape
         run: node --test products.test.mjs
   check:
-    if: always()
+    if: ${{ always() && github.event_name != 'push' }}
     needs: [gates, tokens]
     runs-on: ubuntu-latest
     timeout-minutes: 5
