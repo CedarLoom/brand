@@ -47,9 +47,15 @@ jobs:
         run: node build-tokens.mjs --check
       - name: products.json keeps its shape
         run: node --test products.test.mjs
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: ${{ github.event_name != 'merge_group' }}
+    steps:
+      - run: echo pull request run
   check:
     if: ${{ always() && github.event_name != 'push' }}
-    needs: [gates, tokens]
+    needs: [gates, tokens, probe]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
