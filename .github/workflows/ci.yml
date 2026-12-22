@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, edited, reopened, synchronize]
+    types: [opened, reopened, synchronize]
   merge_group:
   schedule:
     - cron: '27 2 * * 1' # Monday 02:27, CodeQL and zizmor on unchanged code
