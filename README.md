@@ -36,7 +36,8 @@ body {
 | `cedarloom-icon.svg` | The icon |
 | `cedarloom-light.svg`, `cedarloom-dark.svg` | The logo for light and dark grounds |
 | `cedarloom-light-1280x640.png` | The social preview |
-| `fonts/*` | Albert Sans (Latin and Latin Extended) and its license, `fonts/OFL.txt` |
+| `fonts/albert-sans-latin-wght-normal.woff2`, `fonts/albert-sans-latin-wght-italic.woff2`, `fonts/albert-sans-latin-ext-wght-normal.woff2`, `fonts/albert-sans-latin-ext-wght-italic.woff2` | Albert Sans: Latin and Latin Extended, upright and italic |
+| `fonts/OFL.txt` | The fonts' license |
 
 ## Documentation
 
