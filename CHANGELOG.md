@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/CedarLoom/brand/compare/v2.0.0...v2.1.0) (2026-12-24)
+
+
+### Features
+
+* products.json marks the main products and names each entry in its group ([#28](https://github.com/CedarLoom/brand/issues/28)) ([434cc13](https://github.com/CedarLoom/brand/commit/434cc13e6c402616b3ec6cb37162890d52cc578a))
+
+
+### Documentation
+
+* final pass docs for the README and reference ([#26](https://github.com/CedarLoom/brand/issues/26)) ([a50bbb0](https://github.com/CedarLoom/brand/commit/a50bbb0c59e385d7a75f2d93534a61170d07c36f))
+
 ## [2.0.0](https://github.com/CedarLoom/brand/compare/v1.0.0...v2.0.0) (2026-12-21)
 
 
