@@ -16,10 +16,10 @@ test('each program has an https url', () => {
   for (const [name, url] of Object.entries(programs)) assert.ok(name.trim() !== '' && https(url), name);
 });
 
-test('each product has a name, a CedarLoom repo and an https docs url, and optionally a status and a known program', () => {
+test('each product has a name, a CedarLoom repo and an https docs url, and optionally a status, a known program and a moved url', () => {
   assert.ok(Array.isArray(products) && products.length > 0);
   for (const product of products) {
-    const {name, repo, docs, status, program, ...extra} = product;
+    const {name, repo, docs, status, program, main, menu, line, label: shown, moved, ...extra} = product;
     const label = JSON.stringify(product);
     assert.deepEqual(Object.keys(extra), [], label);
     assert.ok(typeof name === 'string' && name.trim() !== '', label);
@@ -27,8 +27,24 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
     assert.ok(https(docs) && docs.endsWith('/'), label);
     assert.ok(status === undefined || status === 'experimental', label);
     assert.ok(program === undefined || (typeof program === 'string' && Object.hasOwn(programs, program)), label);
+    assert.ok(moved === undefined || https(moved), label);
+    // A main product has its line, and optionally a menu name, and no program; any other product has its display name.
+    if (main !== undefined) {
+      assert.ok(main === true && program === undefined && shown === undefined, label);
+      assert.ok(typeof line === 'string' && /^[A-Za-z]+(:? [A-Za-z]+){0,5}$/.test(line), `${label}: at most 6 plain words`);
+      assert.ok(menu === undefined || (typeof menu === 'string' && /^[A-Za-z]+$/.test(menu)), label);
+    } else {
+      assert.ok(typeof shown === 'string' && shown.trim() !== '' && line === undefined && menu === undefined, label);
+    }
   }
   for (const key of ['name', 'repo', 'docs']) {
     assert.equal(new Set(products.map((product) => product[key])).size, products.length, `${key} twice`);
   }
+});
+
+test('the main products are these five, in this order', () => {
+  assert.deepEqual(
+    products.filter(({main}) => main).map(({repo}) => repo),
+    ['CedarLoom/cedarloom', 'CedarLoom/directory', 'CedarLoom/vault', 'CedarLoom/skills', 'CedarLoom/career'],
+  );
 });

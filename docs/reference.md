@@ -12,7 +12,9 @@ Install and quick start: [README](../README.md). A newer brand reaches a site wh
 
 `products.json` lists every user-facing CedarLoom repository except `.github` and the hub itself, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
 
-The hub at https://cedarloom.github.io/ shows a card for each product. Every CedarLoom site reads the list for the product switcher in its navbar, opens each link in the same tab and marks its own entry as active. The logo links to the hub on every site. `node --test products.test.mjs` checks the shape. Keep its path and shape stable: the site builds name them.
+A main product has `main: true` and a `line`, at most six plain words that say what it is. `menu` is its name in the Products menu where that differs from `name`; everywhere else it keeps `name`. Any other product has a `label`, the plain name to show inside its program's group, with `name`, the repository name, beside it. `moved` is the address of the docs of a product that now ships inside another repository; `docs` keeps its page on the hub.
+
+Every CedarLoom site shows the main products alone, each with its `line`, in the order of the list, in the Products menu of its navbar, opens each link in the same tab and marks its own entry as active. The hub at https://cedarloom.github.io/ also shows a card for each main product, and lists the products with a program by program on its Integrations page. To change the menu of every site, change this file, release it and move each site to that version. The logo links to the hub on every site. `node --test products.test.mjs` checks the shape. Keep its path and fields stable, and only add optional ones: the site builds name them.
 
 ## Release
 

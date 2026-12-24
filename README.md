@@ -32,7 +32,7 @@ body {
 |---|---|
 | `tokens.css` | Every token as a `--cl-` custom property, light and dark, and the font faces |
 | `tokens.json` | The same tokens in the Design Tokens Format |
-| `products.json` | The CedarLoom products and their docs URLs |
+| `products.json` | The CedarLoom products, which of them are main ones, and their docs URLs |
 | `cedarloom-icon.svg` | The icon |
 | `cedarloom-light.svg`, `cedarloom-dark.svg` | The logo for light and dark grounds |
 | `cedarloom-light-1280x640.png` | The social preview |
