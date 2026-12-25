@@ -20,13 +20,13 @@ jobs:
   gates:
     if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
-    uses: LandinHaus/workflows/.github/workflows/gates.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/gates.yml@5451cd779cb51580a4562ffdd9d8843a836294cf # v0.18.0
     with:
       pr-body: true
   codeql:
     if: ${{ github.event_name != 'merge_group' }}
     permissions: { security-events: write, contents: read, actions: read }
-    uses: LandinHaus/workflows/.github/workflows/codeql.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/codeql.yml@5451cd779cb51580a4562ffdd9d8843a836294cf # v0.18.0
     with:
       languages: '["actions", "javascript-typescript"]'
   tokens:
@@ -60,6 +60,6 @@ jobs:
     needs: [check, codeql]
     if: ${{ !cancelled() && github.event_name == 'schedule' }}
     permissions: { issues: write }
-    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@5451cd779cb51580a4562ffdd9d8843a836294cf # v0.18.0
     with:
       failed: ${{ contains(needs.*.result, 'failure') }}
