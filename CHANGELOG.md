@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/CedarLoom/brand/compare/v2.1.0...v2.2.0) (2026-12-26)
+
+
+### Features
+
+* products.json points Skills at its docs in CedarLoom/cedarloom ([#30](https://github.com/CedarLoom/brand/issues/30)) ([12155e1](https://github.com/CedarLoom/brand/commit/12155e105c84ae36195a8835f49dea19a01bfa36))
+
 ## [2.1.0](https://github.com/CedarLoom/brand/compare/v2.0.0...v2.1.0) (2026-12-24)
 
 
