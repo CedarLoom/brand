@@ -24,7 +24,8 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
     assert.deepEqual(Object.keys(extra), [], label);
     assert.ok(typeof name === 'string' && name.trim() !== '', label);
     assert.ok(typeof repo === 'string' && /^CedarLoom\/(?!\.\.?$)[A-Za-z0-9._-]+$/.test(repo), label);
-    assert.ok(https(docs) && docs.endsWith('/'), label);
+    // A docs site ends with a slash; a product that ships inside another one has a page of that one's site, without one.
+    assert.ok(https(docs) && (docs.endsWith('/') || products.some((other) => other.repo === repo && other.docs.endsWith('/') && docs.startsWith(other.docs))), label);
     assert.ok(status === undefined || status === 'experimental', label);
     assert.ok(program === undefined || (typeof program === 'string' && Object.hasOwn(programs, program)), label);
     assert.ok(moved === undefined || https(moved), label);
@@ -37,14 +38,16 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
       assert.ok(typeof shown === 'string' && shown.trim() !== '' && line === undefined && menu === undefined, label);
     }
   }
-  for (const key of ['name', 'repo', 'docs']) {
+  for (const key of ['name', 'docs']) {
     assert.equal(new Set(products.map((product) => product[key])).size, products.length, `${key} twice`);
   }
+  const sites = products.filter(({docs}) => docs.endsWith('/'));
+  assert.equal(new Set(sites.map(({repo}) => repo)).size, sites.length, 'repo twice');
 });
 
 test('the main products are these five, in this order', () => {
   assert.deepEqual(
-    products.filter(({main}) => main).map(({repo}) => repo),
-    ['CedarLoom/cedarloom', 'CedarLoom/directory', 'CedarLoom/vault', 'CedarLoom/skills', 'CedarLoom/career'],
+    products.filter(({main}) => main).map(({name}) => name),
+    ['CedarLoom', 'Directory', 'Vault', 'Skills', 'Career'],
   );
 });
