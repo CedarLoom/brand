@@ -25,7 +25,7 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
     assert.ok(typeof name === 'string' && name.trim() !== '', label);
     assert.ok(typeof repo === 'string' && /^CedarLoom\/(?!\.\.?$)[A-Za-z0-9._-]+$/.test(repo), label);
     // A docs site ends with a slash; a product that ships inside another one has a page of that one's site, without one.
-    assert.ok(https(docs) && (docs.endsWith('/') || products.some((other) => other.repo === repo && other.docs.endsWith('/') && docs.startsWith(other.docs))), label);
+    assert.ok(https(docs) && (docs.endsWith('/') || products.some((other) => other.repo === repo && other.docs.endsWith('/') && new URL(docs).href.startsWith(other.docs))), label);
     assert.ok(status === undefined || status === 'experimental', label);
     assert.ok(program === undefined || (typeof program === 'string' && Object.hasOwn(programs, program)), label);
     assert.ok(moved === undefined || https(moved), label);
@@ -47,7 +47,7 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
 
 test('the main products are these five, in this order', () => {
   assert.deepEqual(
-    products.filter(({main}) => main).map(({name}) => name),
-    ['CedarLoom', 'Directory', 'Vault', 'Skills', 'Career'],
+    products.filter(({main}) => main).map(({name, repo}) => `${name} ${repo}`),
+    ['CedarLoom CedarLoom/cedarloom', 'Directory CedarLoom/directory', 'Vault CedarLoom/vault', 'Skills CedarLoom/cedarloom', 'Career CedarLoom/career'],
   );
 });
