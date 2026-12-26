@@ -10,7 +10,7 @@ Install and quick start: [README](../README.md). A newer brand reaches a site wh
 
 ## Products
 
-`products.json` lists every user-facing CedarLoom repository except `.github` and the hub itself, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
+`products.json` lists every user-facing CedarLoom repository except `.github` and the hub itself, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. A product that ships inside another product's repository, as Skills does in CedarLoom/cedarloom, names that `repo`, and its `docs` is its page of that product's docs site, without a trailing slash. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
 
 A main product has `main: true` and a `line`, at most six plain words that say what it is. `menu` is its name in the Products menu where that differs from `name`; everywhere else it keeps `name`. Any other product has a `label`, the plain name to show inside its program's group, with `name`, the repository name, beside it. `moved` is the address of the docs of a product that now ships inside another repository; `docs` keeps its page on the hub.
 

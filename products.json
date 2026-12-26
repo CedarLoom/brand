@@ -7,7 +7,7 @@
     {"name": "CedarLoom", "repo": "CedarLoom/cedarloom", "docs": "https://cedarloom.github.io/cedarloom/", "main": true, "menu": "Factory", "line": "CedarLoom: from ticket to merged change"},
     {"name": "Directory", "repo": "CedarLoom/directory", "docs": "https://cedarloom.github.io/directory/", "main": true, "line": "Skills and plugins with a score"},
     {"name": "Vault", "repo": "CedarLoom/vault", "docs": "https://cedarloom.github.io/vault/", "main": true, "line": "Work knowledge in Markdown"},
-    {"name": "Skills", "repo": "CedarLoom/skills", "docs": "https://cedarloom.github.io/skills/", "main": true, "line": "Research and planning skills for agents"},
+    {"name": "Skills", "repo": "CedarLoom/cedarloom", "docs": "https://cedarloom.github.io/cedarloom/reference/skills", "main": true, "line": "Research and planning skills for agents"},
     {"name": "Career", "repo": "CedarLoom/career", "docs": "https://cedarloom.github.io/career/", "main": true, "line": "A log of your work wins"},
     {"name": "orca-cedarloom", "repo": "CedarLoom/orca-cedarloom", "docs": "https://cedarloom.github.io/orca-cedarloom/", "program": "Orca", "label": "CedarLoom"},
     {"name": "orca-ponytail", "repo": "CedarLoom/orca-ponytail", "docs": "https://cedarloom.github.io/orca-ponytail/", "program": "Orca", "label": "Ponytail"},
