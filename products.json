@@ -12,8 +12,8 @@
     {"name": "orca-cedarloom", "repo": "CedarLoom/orca-cedarloom", "docs": "https://cedarloom.github.io/orca-cedarloom/", "program": "Orca", "label": "CedarLoom"},
     {"name": "orca-ponytail", "repo": "CedarLoom/orca-ponytail", "docs": "https://cedarloom.github.io/orca-ponytail/", "program": "Orca", "label": "Ponytail"},
     {"name": "orca-cswap", "repo": "CedarLoom/orca-cswap", "docs": "https://cedarloom.github.io/orca-cswap/", "program": "Orca", "label": "Claude accounts"},
-    {"name": "cedarloom-ponytail", "repo": "CedarLoom/cedarloom-ponytail", "docs": "https://cedarloom.github.io/cedarloom-ponytail/", "program": "CedarLoom app", "label": "Ponytail", "moved": "https://github.com/CedarLoom/cedarloom/blob/main/docs/extensions/ponytail.md"},
-    {"name": "cedarloom-cswap", "repo": "CedarLoom/cedarloom-cswap", "docs": "https://cedarloom.github.io/cedarloom-cswap/", "program": "CedarLoom app", "label": "Claude accounts", "moved": "https://github.com/CedarLoom/cedarloom/blob/main/docs/extensions/cswap.md"},
+    {"name": "cedarloom-ponytail", "repo": "CedarLoom/cedarloom-ponytail", "docs": "https://cedarloom.github.io/cedarloom-ponytail/", "program": "CedarLoom app", "label": "Ponytail", "line": "Gives workers the Ponytail plugin, adds a review flow and an audit flow, and shows the shortcut debt of each watched repository.", "moved": "https://github.com/CedarLoom/cedarloom/blob/main/docs/extensions/ponytail.md"},
+    {"name": "cedarloom-cswap", "repo": "CedarLoom/cedarloom-cswap", "docs": "https://cedarloom.github.io/cedarloom-cswap/", "program": "CedarLoom app", "label": "Claude accounts", "line": "Starts each worker on the Claude account with the most room, and adds account controls to the app.", "moved": "https://github.com/CedarLoom/cedarloom/blob/main/docs/extensions/cswap.md"},
     {"name": "brand", "repo": "CedarLoom/brand", "docs": "https://cedarloom.github.io/brand/", "label": "Brand"}
   ]
 }
