@@ -29,13 +29,15 @@ test('each product has a name, a CedarLoom repo and an https docs url, and optio
     assert.ok(status === undefined || status === 'experimental', label);
     assert.ok(program === undefined || (typeof program === 'string' && Object.hasOwn(programs, program)), label);
     assert.ok(moved === undefined || https(moved), label);
-    // A main product has its line, and optionally a menu name, and no program; any other product has its display name.
+    // A main product has its line, and optionally a menu name, and no program; any other product has its display name,
+    // and one that moved optionally a line, a sentence for its card.
     if (main !== undefined) {
       assert.ok(main === true && program === undefined && shown === undefined, label);
       assert.ok(typeof line === 'string' && /^[A-Za-z]+(:? [A-Za-z]+){0,5}$/.test(line), `${label}: at most 6 plain words`);
       assert.ok(menu === undefined || (typeof menu === 'string' && /^[A-Za-z]+$/.test(menu)), label);
     } else {
-      assert.ok(typeof shown === 'string' && shown.trim() !== '' && line === undefined && menu === undefined, label);
+      assert.ok(typeof shown === 'string' && shown.trim() !== '' && menu === undefined, label);
+      assert.ok(line === undefined || (moved !== undefined && typeof line === 'string' && line.trim() !== ''), label);
     }
   }
   for (const key of ['name', 'docs']) {

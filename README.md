@@ -2,7 +2,7 @@
 
 The CedarLoom logos, design tokens, product list and Albert Sans fonts that every CedarLoom site shares, published as `@cedarloom/brand`.
 
-![CedarLoom](cedarloom-light.svg)
+![CedarLoom](cedarloom-light-1280x640.png)
 
 ## Install
 
@@ -33,7 +33,7 @@ body {
 | `tokens.css` | Every token as a `--cl-` custom property, light and dark, and the font faces |
 | `tokens.json` | The same tokens in the Design Tokens Format |
 | `products.json` | The CedarLoom products, which of them are main ones, and their docs URLs |
-| `cedarloom-icon.svg` | The icon |
+| `cedarloom-icon.svg`, `cedarloom-icon-dark.svg` | The icon for light and dark grounds |
 | `cedarloom-light.svg`, `cedarloom-dark.svg` | The logo for light and dark grounds |
 | `cedarloom-light-1280x640.png` | The social preview |
 | `fonts/albert-sans-latin-wght-normal.woff2`, `fonts/albert-sans-latin-wght-italic.woff2`, `fonts/albert-sans-latin-ext-wght-normal.woff2`, `fonts/albert-sans-latin-ext-wght-italic.woff2` | Albert Sans: Latin and Latin Extended, upright and italic |
