@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/CedarLoom/brand/compare/v2.2.0...v2.3.0) (2026-12-28)
+
+
+### Features
+
+* lines for the products that moved and an icon for dark grounds ([#32](https://github.com/CedarLoom/brand/issues/32)) ([10f259c](https://github.com/CedarLoom/brand/commit/10f259c5e6e8962f7a4d3d8f3b0a92b7e364595f))
+
 ## [2.2.0](https://github.com/CedarLoom/brand/compare/v2.1.0...v2.2.0) (2026-12-26)
 
 
