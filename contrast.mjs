@@ -55,6 +55,7 @@ for (const [name, theme] of Object.entries(tokens.color)) {
   if (shape(theme) !== shape(tokens.color.light)) problems.push(`color.${name} has other tokens or rated grounds than color.light`);
   for (const [key, token, rated] of colors(theme)) {
     const target = Number(/target ([\d.]+):1/.exec(token.$description)?.[1] ?? 0);
+    if (rated.length && !target && !token.$description.includes('no target')) problems.push(`color.${name}: ${key} names no target`);
     for (const [stated, ground] of rated) {
       const ratio = contrast(token, theme[ground]);
       const rounded = (Math.floor(ratio * 10) / 10).toFixed(1); // down, so that a stated ratio is never too good
