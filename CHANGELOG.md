@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0](https://github.com/CedarLoom/brand/compare/v2.3.0...v2.4.0) (2026-12-30)
+
+
+### Features
+
+* **tokens:** a softer dark theme, and the themes midnight, high contrast and paper ([#35](https://github.com/CedarLoom/brand/issues/35)) ([07bd206](https://github.com/CedarLoom/brand/commit/07bd2069498b26f7578d69b3e17ce9c530682e42))
+
 ## [2.3.0](https://github.com/CedarLoom/brand/compare/v2.2.0...v2.3.0) (2026-12-28)
 
 
