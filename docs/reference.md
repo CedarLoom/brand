@@ -4,9 +4,21 @@ Install and quick start: [README](../README.md). A newer brand reaches a site wh
 
 ## Tokens
 
-`tokens.json` is the token source, in the [Design Tokens Format](https://www.designtokens.org/): fonts, text styles, spacing, radii, sizes, and the colors and shadow for light and dark. The description of each text, border, focus and mark color holds its contrast ratios.
+`tokens.json` is the token source, in the [Design Tokens Format](https://www.designtokens.org/): fonts, text styles, spacing, radii, sizes, and the colors and shadow of each theme. The description of each text, border, focus and mark color holds its target and contrast ratios; `node contrast.mjs` computes them, and CI fails when one is wrong or below its target.
 
-`node build-tokens.mjs` writes every token to `tokens.css` as a `--cl-` custom property; CI runs it with `--check` and fails while `tokens.css` is stale. The dark values apply under `[data-theme="dark"]` (Docusaurus) and `[data-mantine-color-scheme="dark"]` (Mantine), and under a dark system scheme unless either attribute is `light`. `tokens.css` loads Albert Sans from `fonts/` by relative path, so a bundler serves both from the site's own origin.
+`node build-tokens.mjs` writes every token to `tokens.css` as a `--cl-` custom property; CI runs it with `--check` and fails while `tokens.css` is stale. The dark values apply under `[data-theme="dark"]` (Docusaurus) and `[data-mantine-color-scheme="dark"]` (Mantine), and under a dark system scheme unless either attribute is `light` or a named theme is set. `tokens.css` loads Albert Sans from `fonts/` by relative path, so a bundler serves both from the site's own origin.
+
+### Themes
+
+| Theme | Scheme | Applies under |
+| --- | --- | --- |
+| `light` | light | the default |
+| `dark` | dark | a dark system scheme, `[data-theme="dark"]` or `[data-mantine-color-scheme="dark"]` |
+| `midnight` | dark, blue | `[data-cl-theme="midnight"]` |
+| `contrast` | dark, high contrast: all text at 7:1 or more | `[data-cl-theme="contrast"]` |
+| `paper` | light, warm | `[data-cl-theme="paper"]` |
+
+Set `data-cl-theme` on the root element, beside the attribute of Docusaurus or Mantine. A named theme wins over the light and dark rules whatever that attribute or the system says; without `data-cl-theme`, or with another value, they apply as before. `tokens.css` sets no `color-scheme`, so set the page's own scheme to the one in the table, and form controls and scrollbars match.
 
 ## Products
 

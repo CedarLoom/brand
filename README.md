@@ -30,7 +30,7 @@ body {
 
 | Import from `@cedarloom/brand/` | Content |
 |---|---|
-| `tokens.css` | Every token as a `--cl-` custom property, light and dark, and the font faces |
+| `tokens.css` | Every token as a `--cl-` custom property, light, dark and three more color themes, and the font faces |
 | `tokens.json` | The same tokens in the Design Tokens Format |
 | `products.json` | The CedarLoom products, which of them are main ones, and their docs URLs |
 | `cedarloom-icon.svg`, `cedarloom-icon-dark.svg` | The icon for light and dark grounds |
@@ -41,7 +41,7 @@ body {
 
 ## Documentation
 
-[Reference](https://github.com/CedarLoom/brand/blob/main/docs/reference.md): tokens and dark mode, the product list and releases.
+[Reference](https://github.com/CedarLoom/brand/blob/main/docs/reference.md): tokens and color themes, the product list and releases.
 
 ## License
 
