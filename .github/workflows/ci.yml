@@ -1,7 +1,7 @@
 name: CI
 
-# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: tokens.css matches tokens.json, and products.json
-# keeps its shape.
+# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: tokens.css matches tokens.json, its colors
+# meet their contrast targets, and products.json keeps its shape.
 on:
   # CodeQL only: the merge queue has tested the merged tree.
   push:
@@ -45,6 +45,8 @@ jobs:
           package-manager-cache: false
       - name: tokens.css is built from tokens.json
         run: node build-tokens.mjs --check
+      - name: the colors meet their contrast targets
+        run: node contrast.mjs
       - name: products.json keeps its shape
         run: node --test products.test.mjs
   check:

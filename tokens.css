@@ -126,29 +126,31 @@
   --cl-shadow-raised: 0px 1px 2px 0px rgb(0 0 0 / 0.06), 0px 4px 12px 0px rgb(0 0 0 / 0.05);
 }
 
-/* The system scheme applies unless the page sets a light scheme: Docusaurus sets data-theme, Mantine data-mantine-color-scheme. */
+/* The system scheme applies unless the page sets a light scheme or a named theme: Docusaurus sets data-theme, Mantine data-mantine-color-scheme. :where() keeps the specificity. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-mantine-color-scheme="light"]) {
-    --cl-page: oklch(0.16 0.004 250);
-    --cl-surface: oklch(0.19 0.004 250);
-    --cl-raised: oklch(0.23 0.004 250);
-    --cl-line: oklch(0.31 0.005 250);
-    --cl-control-line: oklch(0.56 0.006 250);
-    --cl-ink: oklch(0.96 0.003 95);
-    --cl-ink-2: oklch(0.78 0.005 250);
-    --cl-accent: #7fbfa6;
-    --cl-accent-hover: #9fd0bc;
-    --cl-accent-soft: #1d2524;
-    --cl-on-accent: oklch(0.16 0.004 250);
+  :root:not([data-theme="light"]):not([data-mantine-color-scheme="light"]):where(
+    :not([data-cl-theme="midnight"], [data-cl-theme="contrast"], [data-cl-theme="paper"])
+  ) {
+    --cl-page: oklch(0.225 0.008 250);
+    --cl-surface: oklch(0.257 0.008 250);
+    --cl-raised: oklch(0.295 0.008 250);
+    --cl-line: oklch(0.35 0.008 250);
+    --cl-control-line: oklch(0.61 0.008 250);
+    --cl-ink: oklch(0.9 0.005 95);
+    --cl-ink-2: oklch(0.77 0.008 250);
+    --cl-accent: #8cc4ad;
+    --cl-accent-hover: #a6d3c0;
+    --cl-accent-soft: oklch(0.305 0.028 168);
+    --cl-on-accent: oklch(0.2 0.008 250);
     --cl-accent-node: #e08566;
-    --cl-focus: #7fbfa6;
+    --cl-focus: #8cc4ad;
     --cl-danger: oklch(0.78 0.13 35);
-    --cl-danger-text: #ffa8a8;
+    --cl-danger-text: #f5aaa2;
     --cl-danger-fill: oklch(0.24 0.035 32);
-    --cl-warn-fill: #1a1a12;
-    --cl-warn-line: oklch(0.55 0.1 92);
-    --cl-warn-text: #f5c518;
-    --cl-success: #5cc58f;
+    --cl-warn-fill: oklch(0.265 0.03 88);
+    --cl-warn-line: oklch(0.6 0.09 88);
+    --cl-warn-text: #e6c25c;
+    --cl-success: #76c79b;
     --cl-chart-1: #3fae82;
     --cl-chart-2: #5f93ec;
     --cl-chart-3: #e07540;
@@ -161,26 +163,26 @@
 
 [data-theme="dark"],
 [data-mantine-color-scheme="dark"] {
-  --cl-page: oklch(0.16 0.004 250);
-  --cl-surface: oklch(0.19 0.004 250);
-  --cl-raised: oklch(0.23 0.004 250);
-  --cl-line: oklch(0.31 0.005 250);
-  --cl-control-line: oklch(0.56 0.006 250);
-  --cl-ink: oklch(0.96 0.003 95);
-  --cl-ink-2: oklch(0.78 0.005 250);
-  --cl-accent: #7fbfa6;
-  --cl-accent-hover: #9fd0bc;
-  --cl-accent-soft: #1d2524;
-  --cl-on-accent: oklch(0.16 0.004 250);
+  --cl-page: oklch(0.225 0.008 250);
+  --cl-surface: oklch(0.257 0.008 250);
+  --cl-raised: oklch(0.295 0.008 250);
+  --cl-line: oklch(0.35 0.008 250);
+  --cl-control-line: oklch(0.61 0.008 250);
+  --cl-ink: oklch(0.9 0.005 95);
+  --cl-ink-2: oklch(0.77 0.008 250);
+  --cl-accent: #8cc4ad;
+  --cl-accent-hover: #a6d3c0;
+  --cl-accent-soft: oklch(0.305 0.028 168);
+  --cl-on-accent: oklch(0.2 0.008 250);
   --cl-accent-node: #e08566;
-  --cl-focus: #7fbfa6;
+  --cl-focus: #8cc4ad;
   --cl-danger: oklch(0.78 0.13 35);
-  --cl-danger-text: #ffa8a8;
+  --cl-danger-text: #f5aaa2;
   --cl-danger-fill: oklch(0.24 0.035 32);
-  --cl-warn-fill: #1a1a12;
-  --cl-warn-line: oklch(0.55 0.1 92);
-  --cl-warn-text: #f5c518;
-  --cl-success: #5cc58f;
+  --cl-warn-fill: oklch(0.265 0.03 88);
+  --cl-warn-line: oklch(0.6 0.09 88);
+  --cl-warn-text: #e6c25c;
+  --cl-success: #76c79b;
   --cl-chart-1: #3fae82;
   --cl-chart-2: #5f93ec;
   --cl-chart-3: #e07540;
@@ -188,4 +190,95 @@
   --cl-chart-5: #bf981c;
   --cl-chart-6: #d9629f;
   --cl-shadow-raised: 0px 1px 2px 0px rgb(0 0 0 / 0.3);
+}
+
+/* A named theme wins over the rules above whatever scheme stands beside it on the element, so these rules stay last. */
+[data-cl-theme="midnight"] {
+  --cl-page: oklch(0.225 0.026 262);
+  --cl-surface: oklch(0.257 0.026 262);
+  --cl-raised: oklch(0.295 0.026 262);
+  --cl-line: oklch(0.35 0.026 262);
+  --cl-control-line: oklch(0.61 0.026 262);
+  --cl-ink: oklch(0.9 0.01 250);
+  --cl-ink-2: oklch(0.77 0.014 262);
+  --cl-accent: #96b8ee;
+  --cl-accent-hover: #b1caf3;
+  --cl-accent-soft: oklch(0.32 0.05 262);
+  --cl-on-accent: oklch(0.2 0.026 262);
+  --cl-accent-node: #e08566;
+  --cl-focus: #96b8ee;
+  --cl-danger: oklch(0.78 0.13 35);
+  --cl-danger-text: #f5aaa2;
+  --cl-danger-fill: oklch(0.24 0.035 32);
+  --cl-warn-fill: oklch(0.265 0.03 88);
+  --cl-warn-line: oklch(0.6 0.09 88);
+  --cl-warn-text: #e6c25c;
+  --cl-success: #76c79b;
+  --cl-chart-1: #3fae82;
+  --cl-chart-2: #5f93ec;
+  --cl-chart-3: #e07540;
+  --cl-chart-4: #9a80ec;
+  --cl-chart-5: #bf981c;
+  --cl-chart-6: #d9629f;
+  --cl-shadow-raised: 0px 1px 2px 0px rgb(0 0 0 / 0.3);
+}
+
+[data-cl-theme="contrast"] {
+  --cl-page: #000000;
+  --cl-surface: #000000;
+  --cl-raised: #1c1c1c;
+  --cl-line: #8a8a8a;
+  --cl-control-line: #d0d0d0;
+  --cl-ink: #ffffff;
+  --cl-ink-2: #e4e4e4;
+  --cl-accent: #8ff0c8;
+  --cl-accent-hover: #b9f7de;
+  --cl-accent-soft: #0d3b2b;
+  --cl-on-accent: #000000;
+  --cl-accent-node: #e08566;
+  --cl-focus: #ffe14d;
+  --cl-danger: oklch(0.78 0.13 35);
+  --cl-danger-text: #ffb3b3;
+  --cl-danger-fill: oklch(0.24 0.035 32);
+  --cl-warn-fill: #1f1b00;
+  --cl-warn-line: #ffe14d;
+  --cl-warn-text: #ffe14d;
+  --cl-success: #8ff0a8;
+  --cl-chart-1: #3fae82;
+  --cl-chart-2: #5f93ec;
+  --cl-chart-3: #e07540;
+  --cl-chart-4: #9a80ec;
+  --cl-chart-5: #bf981c;
+  --cl-chart-6: #d9629f;
+  --cl-shadow-raised: 0px 1px 2px 0px rgb(0 0 0 / 0.3);
+}
+
+[data-cl-theme="paper"] {
+  --cl-page: oklch(0.965 0.012 85);
+  --cl-surface: oklch(0.94 0.014 85);
+  --cl-raised: oklch(0.91 0.016 85);
+  --cl-line: oklch(0.85 0.016 85);
+  --cl-control-line: oklch(0.57 0.016 80);
+  --cl-ink: oklch(0.27 0.012 70);
+  --cl-ink-2: oklch(0.44 0.014 70);
+  --cl-accent: #2e5e4e;
+  --cl-accent-hover: #244b3e;
+  --cl-accent-soft: oklch(0.9 0.03 165);
+  --cl-on-accent: #ffffff;
+  --cl-accent-node: #a4472e;
+  --cl-focus: oklch(0.27 0.012 70);
+  --cl-danger: oklch(0.5 0.17 32);
+  --cl-danger-text: #a32020;
+  --cl-danger-fill: oklch(0.96 0.02 32);
+  --cl-warn-fill: oklch(0.92 0.05 88);
+  --cl-warn-line: oklch(0.6 0.12 80);
+  --cl-warn-text: #6d4600;
+  --cl-success: #17683a;
+  --cl-chart-1: #16855a;
+  --cl-chart-2: #3a6fd8;
+  --cl-chart-3: #d1622b;
+  --cl-chart-4: #7a55c7;
+  --cl-chart-5: #9a7400;
+  --cl-chart-6: #c2408a;
+  --cl-shadow-raised: 0px 1px 2px 0px rgb(0 0 0 / 0.06), 0px 4px 12px 0px rgb(0 0 0 / 0.05);
 }

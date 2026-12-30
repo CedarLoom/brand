@@ -70,8 +70,8 @@ function* leaves(group, path = []) {
   }
 }
 
-function declarations(tokens, scheme) {
-  return [...leaves(tokens.color[scheme]), ...leaves(tokens.shadow[scheme], ['shadow'])]
+function declarations(tokens, theme) {
+  return [...leaves(tokens.color[theme]), ...leaves(tokens.shadow[theme], ['shadow'])]
     .map(([name, token]) => listDeclaration(`--cl-${name}`, cssValues(tokens, token)))
     .join('\n');
 }
@@ -96,7 +96,7 @@ function listDeclaration(name, items) {
 
 function tokensCss(tokens) {
   const [family, ...fallbacks] = tokens.font.family.$value;
-  // The tokens that hold in both schemes; the family gets the fallback face after Albert Sans.
+  // The tokens that hold in every theme; the family gets the fallback face after Albert Sans.
   const shared = Object.entries(tokens)
     .filter(([group]) => !group.startsWith('$') && group !== 'color' && group !== 'shadow')
     .flatMap(([group, tokensOfGroup]) => [...leaves(tokensOfGroup, [group])])
@@ -127,6 +127,10 @@ function tokensCss(tokens) {
 }`;
   const light = declarations(tokens, 'light');
   const dark = declarations(tokens, 'dark');
+  // The themes beside light and dark, which a page picks by name.
+  const named = Object.keys(tokens.color)
+    .filter((theme) => !theme.startsWith('$') && theme !== 'light' && theme !== 'dark')
+    .map((theme) => [`[data-cl-theme="${theme}"]`, declarations(tokens, theme)]);
   return `/* Generated from tokens.json by build-tokens.mjs: edit the JSON, then run node build-tokens.mjs. */
 ${[...faces, fallbackFace].join('\n\n')}
 
@@ -136,9 +140,11 @@ ${shared.join('\n')}
 ${light}
 }
 
-/* The system scheme applies unless the page sets a light scheme: Docusaurus sets data-theme, Mantine data-mantine-color-scheme. */
+/* The system scheme applies unless the page sets a light scheme or a named theme: Docusaurus sets data-theme, Mantine data-mantine-color-scheme. :where() keeps the specificity. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-mantine-color-scheme="light"]) {
+  :root:not([data-theme="light"]):not([data-mantine-color-scheme="light"]):where(
+    :not(${named.map(([selector]) => selector).join(', ')})
+  ) {
 ${dark.replaceAll('\n', '\n  ').replace(/^/, '  ')}
   }
 }
@@ -147,7 +153,9 @@ ${dark.replaceAll('\n', '\n  ').replace(/^/, '  ')}
 [data-mantine-color-scheme="dark"] {
 ${dark}
 }
-`;
+
+/* A named theme wins over the rules above whatever scheme stands beside it on the element, so these rules stay last. */
+${named.map(([selector, values]) => `${selector} {\n${values}\n}\n`).join('\n')}`;
 }
 
 const css = tokensCss(JSON.parse(readFileSync(source, 'utf8')));
