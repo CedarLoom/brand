@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/CedarLoom/brand/compare/v2.4.0...v2.5.0) (2027-01-01)
+
+
+### Features
+
+* export the shared Docusaurus stylesheet ([#37](https://github.com/CedarLoom/brand/issues/37)) ([a09573b](https://github.com/CedarLoom/brand/commit/a09573bf03dd115c7502ed1d33d6812567fcb9e5))
+
 ## [2.4.0](https://github.com/CedarLoom/brand/compare/v2.3.0...v2.4.0) (2026-12-30)
 
 
