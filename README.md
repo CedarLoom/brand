@@ -32,6 +32,7 @@ body {
 |---|---|
 | `tokens.css` | Every token as a `--cl-` custom property, light, dark and three more color themes, and the font faces |
 | `tokens.json` | The same tokens in the Design Tokens Format |
+| `docusaurus.css` | The styling the CedarLoom Docusaurus sites share; it loads `tokens.css` |
 | `products.json` | The CedarLoom products, which of them are main ones, and their docs URLs |
 | `cedarloom-icon.svg`, `cedarloom-icon-dark.svg` | The icon for light and dark grounds |
 | `cedarloom-light.svg`, `cedarloom-dark.svg` | The logo for light and dark grounds |
@@ -45,4 +46,4 @@ body {
 
 ## License
 
-MIT for the tokens, their generator, the product list and the docs; SIL Open Font License 1.1 for the fonts. The CedarLoom name, logos and social previews have no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project. `REUSE.toml` gives the license of every file and `LICENSES/` holds the texts.
+MIT for the tokens, their generator, the Docusaurus stylesheet, the product list and the docs; SIL Open Font License 1.1 for the fonts. The CedarLoom name, logos and social previews have no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project. `REUSE.toml` gives the license of every file and `LICENSES/` holds the texts.

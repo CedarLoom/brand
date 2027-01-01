@@ -20,6 +20,10 @@ Install and quick start: [README](../README.md). A newer brand reaches a site wh
 
 Set `data-cl-theme` on the root element, beside the attribute of Docusaurus or Mantine. A named theme wins over the light and dark rules whatever that attribute or the system says; without `data-cl-theme`, or with another value, they apply as before. `tokens.css` sets no `color-scheme`, so set the page's own scheme to the one in the table, and form controls and scrollbars match.
 
+## Docusaurus sites
+
+`docusaurus.css` holds the rules that every CedarLoom Docusaurus site has in common: Infima's variables read from the tokens, the focus ring, the top bar, the footer, inline code, the product lines of the Products menu and the Sponsor link. It imports `tokens.css`, so a site imports this one file first in its custom CSS and adds its own rules after it. A rule that only some sites have stays in those sites.
+
 ## Products
 
 `products.json` lists every user-facing CedarLoom repository except `.github` and the hub itself, in the order the sites show them. Each product has its `name`, its `repo` and its `docs` URL: its own docs site, or its page on the hub, built from its README at its newest release. A product that ships inside another product's repository, as Skills does in CedarLoom/cedarloom, names that `repo`, and its `docs` is its page of that product's docs site, without a trailing slash. `status: "experimental"` tags a product that is not stable yet, and `program` names the program it plugs into, one of `programs`, which maps each program to its URL.
