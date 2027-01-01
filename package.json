@@ -14,6 +14,7 @@
   "files": [
     "tokens.css",
     "tokens.json",
+    "docusaurus.css",
     "products.json",
     "cedarloom-icon.svg",
     "cedarloom-icon-dark.svg",
@@ -27,6 +28,7 @@
   "exports": {
     "./tokens.css": "./tokens.css",
     "./tokens.json": "./tokens.json",
+    "./docusaurus.css": "./docusaurus.css",
     "./products.json": "./products.json",
     "./cedarloom-icon.svg": "./cedarloom-icon.svg",
     "./cedarloom-icon-dark.svg": "./cedarloom-icon-dark.svg",
